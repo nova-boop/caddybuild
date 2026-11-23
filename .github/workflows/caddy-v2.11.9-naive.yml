@@ -1,4 +1,4 @@
-name: Build and Release Caddy v2.11.7 Naive
+name: Build and Release Caddy v2.11.9 Naive
 
 on:
   #schedule:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 env:
-  build_version: v2.11.7
+  build_version: v2.11.9
   caddy_src: ${{ github.workspace }}/caddy_src
   build_config: >-
     --with github.com/caddyserver/transform-encoder 
