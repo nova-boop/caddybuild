@@ -48,7 +48,7 @@ diff --git a/modules/caddyhttp/reverseproxy/reverseproxy.go b/modules/caddyhttp/
 index 10053ca..57706ca 100644
 --- a/modules/caddyhttp/reverseproxy/reverseproxy.go
 +++ b/modules/caddyhttp/reverseproxy/reverseproxy.go
-@@ -38,7 +38,7 @A import (
+@@ -38,7 +38,7 @@ import (
  	"time"
  
  	"github.com/dunglas/httpsfv"
@@ -61,7 +61,7 @@ diff --git a/modules/caddyhttp/server.go b/modules/caddyhttp/server.go
 index a101882..548a103 100644
 --- a/modules/caddyhttp/server.go
 +++ b/modules/caddyhttp/server.go
-@@ -32,7 +32,9 @A import (
+@@ -32,7 +32,9 @@ import (
  	"time"
  
  	"github.com/caddyserver/certmagic"
