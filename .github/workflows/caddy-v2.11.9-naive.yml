@@ -29,7 +29,7 @@ env:
     --with github.com/caddy-dns/alidns 
     --with github.com/caddy-dns/godaddy 
     --with github.com/caddy-dns/vultr 
-    --wit�ithub.com/caddy-dns/googlecloudns 
+    --with github.com/caddy-dns/googleclouddns 
     --with github.com/caddy-dns/ovh 
     --with github.com/caddy-dns/metaname 
     --with github.com/caddy-dns/powerdns 
@@ -127,7 +127,7 @@ jobs:
           export GOARCH=amd64
           xcaddy build ${{ env.build_version }} ${{ env.build_config }} ${{ env.replace_caddy }} --output ./build_caddy/caddy_windows_amd64.exe
 
-      - name: intEnv
+      - name: bunt Modules amd64
         run: |
           echo "DATE=$(date +"%Y-%m-%d_%H:%M:%S")" >> $GITHUB_ENV
           chmod +x ./build_caddy/caddy_linux_amd64
