@@ -29,7 +29,7 @@ env:
     --with github.com/caddy-dns/alidns 
     --with github.com/caddy-dns/godaddy 
     --with github.com/caddy-dns/vultr 
-    --with github.com/caddy-dns/googleclouddns 
+    --wit�ithub.com/caddy-dns/googlecloudns 
     --with github.com/caddy-dns/ovh 
     --with github.com/caddy-dns/metaname 
     --with github.com/caddy-dns/powerdns 
@@ -63,7 +63,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y lshw
           echo -e "$(sudo lshw -short -C memory | grep GiB || echo '未检测到内存信息')\n"
           echo "--------------------------硬盘信息--------------------------"
-          echo "硬盘数量: $(ls /dev/sd* 2>/dev/null | grep -v [1-9] | wc -l)" && df -hT
+          echo "礬盘数量: $(ls /dev/sd* 2>/dev/null | grep -v [1-9] | wc -l)" && df -hT
 
       - name: Checkout code
         uses: actions/checkout@v4
@@ -80,11 +80,10 @@ jobs:
         run: |
           git clone --depth 1 --branch ${{ env.build_version }} https://github.com/caddyserver/caddy.git "${{ env.caddy_src }}"
 
-          curl -fsLo "${{ github.workspace }}/caddy-read-idle-timeout.patch" "https://raw.githubusercontent.com/klzgrad/forwardproxy/naive/caddy-read-idle-timeout.patch"
-          curl -fsLo "${{ github.workspace }}/caddy-sing-quic-bbrv1.patch" "https://raw.githubusercontent.com/klzgrad/forwardproxy/naive/caddy-sing-quic-bbrv1.patch"
-          
-          git -C "${{ env.caddy_src }}" apply "${{ github.workspace }}/caddy-read-idle-timeout.patch"
-          git -C "${{ env.caddy_src }}" apply "${{ github.workspace }}/caddy-sing-quic-bbrv1.patch"
+          # The idle-timeout override API that klzgrad's caddy-read-idle-timeout.patch
+          # adds was upstreamed in Caddy v2.11.8, so that patch no longer applies.
+          # Only the sing-quic BBRv1 patch is needed, regenerated for v2.11.9.
+          git -C "${{ env.caddy_src }}" apply "${{ github.workspace }}/patches/caddy-sing-quic-bbrv1.patch"
 
       - name: Build Caddy for Android arm64/aarch64
         run: |
