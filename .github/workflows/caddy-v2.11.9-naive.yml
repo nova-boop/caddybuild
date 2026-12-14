@@ -63,7 +63,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y lshw
           echo -e "$(sudo lshw -short -C memory | grep GiB || echo '未检测到内存信息')\n"
           echo "--------------------------硬盘信息--------------------------"
-          echo "礬盘数量: $(ls /dev/sd* 2>/dev/null | grep -v [1-9] | wc -l)" && df -hT
+          echo "硬盘数量: $(ls /dev/sd* 2>/dev/null | grep -v [1-9] | wc -l)" && df -hT
 
       - name: Checkout code
         uses: actions/checkout@v4
@@ -127,7 +127,7 @@ jobs:
           export GOARCH=amd64
           xcaddy build ${{ env.build_version }} ${{ env.build_config }} ${{ env.replace_caddy }} --output ./build_caddy/caddy_windows_amd64.exe
 
-      - name: bunt Modules amd64
+      - name: intEnv
         run: |
           echo "DATE=$(date +"%Y-%m-%d_%H:%M:%S")" >> $GITHUB_ENV
           chmod +x ./build_caddy/caddy_linux_amd64
