@@ -3,6 +3,76 @@ caddy build auto
 
 [caddyserver/caddy](https://github.com/caddyserver/caddy)
 
+## 一键安装（Linux）
+
+安装自编译版 Caddy v2.11.9（含 `klzgrad/forwardproxy` 的 naive 分支 + sing-quic BBRv1 拥塞控制）。
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/nova-boop/caddybuild/main/install.sh | bash -s -- install
+```
+
+国内网络走镜像（下载失败会自动回退直连）：
+
+```shell
+curl -fsSL https://raw.githubusercontent.com/nova-boop/caddybuild/main/install.sh | bash -s -- install -m https://ghproxy.net/
+```
+
+离线安装（把二进制拷到目标机）：
+
+```shell
+bash install.sh install -f ./caddy_linux_amd64
+```
+
+### 子命令
+
+| 命令 | 说明 |
+|---|---|
+| `install` | 安装并设置开机自启（默认子命令） |
+| `upgrade` | 升级到 `--version` 指定的版本 |
+| `uninstall` | 卸载，加 `--purge` 连数据目录和服务账号一起删 |
+| `enable` / `disable` | 开启 / 关闭开机自启 |
+| `start` / `stop` / `restart` | 启停 |
+| `status` | 运行状态（版本、服务状态、监听端口） |
+| `logs` | 跟踪日志 |
+
+### 选项
+
+| 选项 | 说明 |
+|---|---|
+| `-v, --version <tag>` | release 标签，默认 `caddy-v2.11.9-naive` |
+| `-u, --url <url>` | 直接指定下载地址 |
+| `-f, --from-file <path>` | 从本地文件安装 |
+| `-m, --mirror <prefix>` | 下载镜像前缀，如 `https://ghproxy.net/` |
+| `--no-start` | 安装完不启动 |
+| `--force` | 覆盖已有 Caddyfile（默认备份） |
+| `--purge` | `uninstall` 时一并删除数据目录和服务账号 |
+
+### 目录布局
+
+```text
+/opt/caddy/
+├── config/      # Caddyfile
+├── data/        # 自动证书、应用数据
+└── log/         # 日志
+/usr/local/bin/caddy
+```
+
+### 兼容范围
+
+- **init**：systemd（Debian / Ubuntu / RHEL / Fedora / Arch / openSUSE）、OpenRC（Alpine）
+- **架构**：x86_64 → amd64、aarch64 → arm64、armv7l → arm
+- 二进制为静态链接，Alpine（musl）等无 glibc 的系统可直接运行
+
+### 修改配置
+
+```shell
+vi /opt/caddy/config/Caddyfile
+bash install.sh restart        # 或 systemctl reload caddy
+```
+
+默认配置只启用 HTTP `:80` 的静态站点和 gzip/zstd 压缩。改 HTTPS 站点、开启前向代理等示例都写在
+`/opt/caddy/config/Caddyfile` 的注释里 —— 注意本编译版**没有** brotli 编码器，`encode` 不能写 `br`。
+
 ```text
 export GOOS=linux GOARCH=amd64
 xcaddy build v2.8.4 \
